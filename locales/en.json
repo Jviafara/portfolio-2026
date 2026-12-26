@@ -1,0 +1,88 @@
+{
+  "navbar": {
+    "jesusViafara": "Jesús Viafara",
+    "inicio": "Home",
+    "sobremi": "About Me",
+    "habilidades": "Skills",
+    "experiencia": "Experience",
+    "proyectos": "Projects",
+    "contacto": "Contact",
+    "descargarCv": "Download",
+    "descargarCvFull": "Download CV"
+  },
+  "footer": {
+    "jesusViafara": "Jesús Viafara",
+    "codigoQueGeneraImpacto": "Code that generates Impact 🚀",
+    "navegacion": "NAVIGATION",
+    "socials": "Socials",
+    "copyright": "© 2026 Jesús Viafara. All rights reserved."
+  },
+  "inicio": {
+    "holaSoy": "Hi! I'm",
+    "jesusViafara": "Jesús Viafara",
+    "desarrolladorDeSoftware": "Software Developer",
+    "descripcion": "I build modern, fast, and scalable web applications using cutting-edge technologies. Passionate about solving problems and creating amazing experiences!",
+    "verMisProyectos": "View my Projects",
+    "contactarme": "Contact Me",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "sobreMi": {
+    "sobreMi": "About Me",
+    "unPocoSobreMi": "A Little Bit About Me",
+    "bio": "Electronic engineer and Full Stack developer with experience in modern web applications, specializing in FrontEnd development using languages ​​such as TypeScript and JavaScript. Proficient in the MERN stack and Next.js, with additional experience working with the AngularJS framework. Focused on creating responsive interfaces centered on user experience.",
+    "ubicacion": "Location",
+    "educacion": "Education",
+    "ingenieria": "Electronic engineering"
+  },
+  "habilidades": {
+    "habilidades": "SKILLS",
+    "tecnologiasQueUso": "Technologies I use",
+    "niveles": {
+      "angular": "70%",
+      "react": "90%",
+      "nextjs": "85%",
+      "nodejs": "70%",
+      "express": "70%",
+      "typescript": "90%",
+      "javascript": "90%",
+      "html": "100%",
+      "css": "100%",
+      "tailwindcss": "90%",
+      "mongodb": "80%",
+      "mysql": "50%",
+      "git": "90%"
+    }
+  },
+  "experiencia": {
+    "experienciaLaboral": "Work Experience",
+    "miTrayectoriaProfesional": "My Professional Journey",
+    "pragmaTitle": "Software Development Intern",
+    "pragmaEmpresa": "Pragma S.A.",
+    "pragmaDescripcion": "Development of modern web applications focused on providing an intuitive and efficient user experience. I participated in the implementation of responsive interfaces using technologies like HTML, CSS, TypeScript under the Angular framework.",
+    "pragmaTags": ["Angular JS", "TypeScript", "SCRUM", "SASS", "HTML"],
+    "meses": "months",
+    "años": "years"
+  },
+  "proyectos": {
+    "proyectosDestacados": "Featured Projects",
+    "verTodosLosProyectos": "View all Projects",
+    "visitarSitio": "Go to Site"
+  },
+  "contacto": {
+    "contacto": "Contact",
+    "mensaje1": "Do you have an idea in mind or want to collaborate? I'd love to hear from you!",
+    "mensaje2": "Write your message...",
+    "nombre": "Name",
+    "emailAddress": "Email Address",
+    "asunto": "Subject",
+    "enviarMensaje": "Send Message",
+    "enviado": "Message sent successfully!",
+    "nombreReq": "Name is required",
+    "emailReq": "Email is required",
+    "asuntoReq": "Subject is required",
+    "mensajeReq": "Message is required",
+    "emailInvalido": "Invalid email",
+    "enviando": "Sending..."
+  }
+}

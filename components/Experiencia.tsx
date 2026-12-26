@@ -1,8 +1,14 @@
+'use client'
+
 import * as motion from 'motion/react-client'
 import Image from 'next/image'
 import Tag from './Tag'
+import { getTranslations } from '@/lib/translations'
+import { usePathname } from 'next/navigation'
 
 const Experiencia = () => {
+  const pathname = usePathname()
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
   return (
     <motion.div
       id='experiencia'
@@ -13,12 +19,12 @@ const Experiencia = () => {
       className='w-full flex flex-col justify-start space-y-6'
     >
       <section>
-        <h1 className='text-lg text-primary-hover uppercase'>Experiencia Laboral</h1>
-        <h1 className='text-3xl font-bold text-primary-foreground'>Mi trayectoria profesional</h1>
+        <h1 className='text-lg text-primary-hover uppercase'>{t('experiencia.experienciaLaboral')}</h1>
+        <h1 className='text-3xl font-bold text-primary-foreground'>{t('experiencia.miTrayectoriaProfesional')}</h1>
       </section>
       <section className='lg:hidden flex flex-col space-y-4 '>
         <div className='min-w-fit text-muted-foreground text-sm flex gap-1'>
-          <h1>Ago 2025 - Feb 2026</h1> | <p>6 meses</p>
+          <h1>Ago 2025 - Feb 2026</h1> | <p>6 {t('experiencia.meses')}</p>
         </div>
         <div className='bg-card w-full flex flex-col px-4 py-4 rounded-xl border border-border space-y-8'>
           <div className='flex flex-col space-y-4'>
@@ -32,13 +38,9 @@ const Experiencia = () => {
               />
             </div>
             <div className='grow flex flex-col space-y-2'>
-              <h1 className='text-lg font-bold text-primary-foreground'>Practicante de Desarrollo de Software</h1>
-              <h2 className='text-primary'>Pragma S.A.</h2>
-              <p className='text-sm text-muted'>
-                Desarrollo de aplicaciones web modernas, enfocadas en ofrecer una experiencia de usuario intuitiva y
-                eficiente. Participé en la implementación de interfaces responsivas utilizando tecnologías como HTML,
-                CSS, TypeScript bajo el framework Angular.
-              </p>
+              <h1 className='text-lg font-bold text-primary-foreground'>{t('experiencia.pragmaTitle')}</h1>
+              <h2 className='text-primary'>{t('experiencia.pragmaEmpresa')}</h2>
+              <p className='text-sm text-muted'>{t('experiencia.pragmaDescripcion')}</p>
             </div>
           </div>
 
@@ -57,7 +59,7 @@ const Experiencia = () => {
       <section className='hidden lg:inline-flex space-x-4'>
         <div className='min-w-fit text-muted-foreground text-sm flex flex-col gap-1'>
           <h1>Ago 2025 - Feb 2026</h1>
-          <p>6 meses</p>
+          <p>6 {t('experiencia.meses')}</p>
         </div>
         <div className='bg-card w-full flex px-12 py-6 rounded-xl border border-border space-x-8'>
           <div>
@@ -72,13 +74,9 @@ const Experiencia = () => {
           </div>
 
           <div className='max-w-1/2 flex flex-col space-y-2'>
-            <h1 className='text-lg font-bold text-primary-foreground'>Practicante de Desarrollo de Software</h1>
+            <h1 className='text-lg font-bold text-primary-foreground'>{t('experiencia.pragmaTitle')}</h1>
             <h2 className='text-primary'>Pragma S.A.</h2>
-            <p className='text-sm text-muted'>
-              Desarrollo de aplicaciones web modernas, enfocadas en ofrecer una experiencia de usuario intuitiva y
-              eficiente. Participé en la implementación de interfaces responsivas utilizando tecnologías como HTML, CSS,
-              TypeScript bajo el framework Angular.
-            </p>
+            <p className='text-sm text-muted'>{t('experiencia.pragmaDescripcion')}</p>
           </div>
           <div className='grow flex flex-wrap justify-start space-x-2 space-y-2 h-fit'>
             <Tag label={'Angular JS'} />

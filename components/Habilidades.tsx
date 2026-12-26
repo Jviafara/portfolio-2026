@@ -4,8 +4,12 @@ import * as motion from 'motion/react-client'
 import Image from 'next/image'
 import AutoSwiper from './AutoSwiper'
 import { SwiperSlide } from 'swiper/react'
+import { getTranslations } from '@/lib/translations'
+import { usePathname } from 'next/navigation'
 
 const Habilidades = () => {
+  const pathname = usePathname()
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
   return (
     <motion.div
       id='habilidades'
@@ -15,8 +19,8 @@ const Habilidades = () => {
       transition={{ duration: 0.5 }}
       className='flex flex-col items-center space-y-3 w-full overflow-hidden'
     >
-      <h1 className='text-primary-hover font-bold'>HABILIDADES</h1>
-      <h1 className='font-bold text-3xl text-nowrap'>Tecnologías que uso</h1>
+      <h1 className='text-primary-hover font-bold'>{t('habilidades.habilidades')}</h1>
+      <h1 className='font-bold text-3xl text-nowrap'>{t('habilidades.tecnologiasQueUso')}</h1>
       <section className='w-full max-w-full overflow-hidden'>
         <AutoSwiper>
           {TECNOLOGIAS.map((tech, index) => (

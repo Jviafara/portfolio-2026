@@ -1,10 +1,16 @@
-import { PROYECTOS } from '@/lib/const'
+'use client'
+import { PROYECTOS_EN, PROYECTOS_ES } from '@/lib/const'
 import * as motion from 'motion/react-client'
 import Link from 'next/link'
 import { FaArrowRightLong } from 'react-icons/fa6'
+import { getTranslations } from '@/lib/translations'
 import ProjectCard from './ProjectCard'
+import { usePathname } from 'next/navigation'
 
 const Proyectos = () => {
+  const pathname = usePathname()
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
+  const proyectos = !pathname.startsWith('/en') ? PROYECTOS_ES : PROYECTOS_EN
   return (
     <motion.div
       id='proyectos'
@@ -15,16 +21,16 @@ const Proyectos = () => {
       className='w-full flex flex-col space-y-4'
     >
       <section className='w-full flex items-center justify-between '>
-        <h1 className='uppercase text-primary text-lg'>Proyectos destacados</h1>
+        <h1 className='uppercase text-primary text-lg'>{t('proyectos.proyectosDestacados')}</h1>
         <Link
-          href={'/proyectos'}
+          href={pathname.startsWith('/en') ? 'en/projects' : 'es/proyectos'}
           className='flex flex-col md:flex-row items-center md:gap-4 w-fit text-primary text-nowrap'
         >
-          Ver todos los Proyectos <FaArrowRightLong />
+          {t('proyectos.verTodosLosProyectos')} <FaArrowRightLong />
         </Link>
       </section>
       <section className='w-full grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-        {PROYECTOS.slice(0, 3).map((project, index) => (
+        {proyectos.slice(0, 3).map((project, index) => (
           <div
             key={index}
             className='h-full'

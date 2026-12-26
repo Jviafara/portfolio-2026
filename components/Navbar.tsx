@@ -6,12 +6,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { getTranslations } from '@/lib/translations'
 import { FiDownload } from 'react-icons/fi'
+import LanguageToggle from './LanguageToggle'
 
 const Navbar = () => {
   const pathname = usePathname()
   const router = useRouter()
   const [section, setSection] = useState('')
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
 
   const activeSection = useActiveSection(SECTIONS)
 
@@ -24,7 +27,8 @@ const Navbar = () => {
   }, [activeSection])
 
   const handleClick = (link: string) => {
-    if (pathname === '/proyectos') router.push(`/#${link}`)
+    if (pathname === '/es/proyectos') router.push(`/#${link}`)
+    if (pathname === '/en/projects') router.push(`/en/#${link}`)
     const element = document.getElementById(link)
     if (element) {
       const yOffset = element.getBoundingClientRect().top + window.scrollY - 100
@@ -57,7 +61,7 @@ const Navbar = () => {
                 onClick={() => handleClick(item.href)}
                 className={`${section === item.href ? 'text-primary border-b-2 pb-2 border-primary' : ''} cursor-pointer hover:text-primary text-nowrap`}
               >
-                {item.label}
+                {t(`navbar.${item.label.toLowerCase()}`)}
               </button>
             </li>
           ))}
@@ -65,12 +69,13 @@ const Navbar = () => {
       </section>
 
       <div className='flex flex-1 lg:flex-none justify-end items-center'>
+        <LanguageToggle />
         <Link
           href='/Jesús_Viafara_CV_ES.pdf'
           download={true}
-          className='btn-outline-primary flex justify-center items-center gap-2 space-x-2 hover:hero-glow cursor-pointer'
+          className='btn-outline-primary flex justify-center items-center gap-2 space-x-2 hover:hero-glow cursor-pointer ml-4'
         >
-          <span className='hidden xl:inline-flex'>Descargar</span> CV <FiDownload />
+          <span className='hidden xl:inline-flex'>{t('navbar.descargarCv')}</span> CV <FiDownload />
         </Link>
       </div>
     </div>
