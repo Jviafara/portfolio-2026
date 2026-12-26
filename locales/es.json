@@ -1,0 +1,88 @@
+{
+  "navbar": {
+    "jesusViafara": "Jesús Viafara",
+    "inicio": "Inicio",
+    "sobremi": "Sobre mí",
+    "habilidades": "Habilidades",
+    "experiencia": "Experiencia",
+    "proyectos": "Proyectos",
+    "contacto": "Contacto",
+    "descargarCv": "Descargar",
+    "descargarCvFull": "Descargar CV"
+  },
+  "footer": {
+    "jesusViafara": "Jesús Viafara",
+    "codigoQueGeneraImpacto": "Código que genera Impacto 🚀",
+    "navegacion": "NAVEGACION",
+    "socials": "Socials",
+    "copyright": "© 2026 Jesús Viafara. All rights reserved."
+  },
+  "inicio": {
+    "holaSoy": "Hola! Soy",
+    "jesusViafara": "Jesús Viafara",
+    "desarrolladorDeSoftware": "Desarrollador de Software",
+    "descripcion": "Construyo aplicaciones web modernas, rápidas y escalables con tecnologías de vanguardia. Apasionado por resolver problemas y crear experiencias increíbles!",
+    "verMisProyectos": "Ver mis Proyectos",
+    "contactarme": "Contactarme",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "sobreMi": {
+    "sobreMi": "Sobre mí",
+    "unPocoSobreMi": "Un poco sobre mí",
+    "bio": "Ingeniero electrónico y desarrollador Full Stack con experiencia en aplicaciones web modernas, especializado en FrontEnd usando lenguajes como typescript y javascript. Desarrollando bajo el stack MERN, y Next JS y con experiencia trabajando con el framework Angular JS. Enfocado en interfaces responsivas y centradas en la experiencia de usuario.",
+    "ubicacion": "Ubicación",
+    "educacion": "Educación",
+    "ingenieria": "Ingeniería Electrónica"
+  },
+  "habilidades": {
+    "habilidades": "HABILIDADES",
+    "tecnologiasQueUso": "Tecnologías que uso",
+    "niveles": {
+      "angular": "70%",
+      "react": "90%",
+      "nextjs": "85%",
+      "nodejs": "70%",
+      "express": "70%",
+      "typescript": "90%",
+      "javascript": "90%",
+      "html": "100%",
+      "css": "100%",
+      "tailwindcss": "90%",
+      "mongodb": "80%",
+      "mysql": "50%",
+      "git": "90%"
+    }
+  },
+  "experiencia": {
+    "experienciaLaboral": "Experiencia Laboral",
+    "miTrayectoriaProfesional": "Mi trayectoria profesional",
+    "pragmaTitle": "Practicante de Desarrollo de Software",
+    "pragmaEmpresa": "Pragma S.A.",
+    "pragmaDescripcion": "Desarrollo de aplicaciones web modernas, enfocadas en ofrecer una experiencia de usuario intuitiva y eficiente. Participé en la implementación de interfaces responsivas utilizando tecnologías como HTML, CSS, TypeScript bajo el framework Angular.",
+    "pragmaTags": ["Angular JS", "TypeScript", "SCRUM", "SASS", "HTML"],
+    "meses": "meses",
+    "años": "años"
+  },
+  "proyectos": {
+    "proyectosDestacados": "Proyectos destacados",
+    "verTodosLosProyectos": "Ver todos los Proyectos",
+    "visitarSitio": "Visitar sitio"
+  },
+  "contacto": {
+    "contacto": "Contacto",
+    "mensaje1": "¿Tienes una idea en mente o quieres colaborar? ¡Me encantaría saber de ti!",
+    "mensaje2": "Escribe tu mensaje...",
+    "nombre": "Nombre",
+    "emailAddress": "Email Address",
+    "asunto": "Asunto",
+    "enviarMensaje": "Enviar Mensaje",
+    "enviado": "¡Mensaje enviado con éxito!",
+    "nombreReq": "Nombre es requerido",
+    "emailReq": "Email es requerido",
+    "asuntoReq": "Asunto es requerido",
+    "mensajeReq": "Mensaje es requerido",
+    "emailInvalido": "Email inválido",
+    "enviando": "Enviando..."
+  }
+}

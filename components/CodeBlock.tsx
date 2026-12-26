@@ -1,8 +1,9 @@
-import { SAMPLECODE } from '@/lib/const'
+import { SAMPLECODE_EN, SAMPLECODE_ES } from '@/lib/const'
 import { codeToHtml } from 'shiki'
 
 const CodeBlock = async () => {
-  const highlightedHtml = await codeToHtml(SAMPLECODE, {
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/es'
+  const highlightedHtml = await codeToHtml(!pathname.startsWith('/en') ? SAMPLECODE_EN : SAMPLECODE_ES, {
     lang: 'javascript',
     theme: 'tokyo-night',
   })

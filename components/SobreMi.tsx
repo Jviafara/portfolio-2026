@@ -6,8 +6,12 @@ import { FiDownload } from 'react-icons/fi'
 import { IoMailUnreadOutline } from 'react-icons/io5'
 import { SiGooglemaps } from 'react-icons/si'
 import { motion } from 'motion/react'
+import { usePathname } from 'next/navigation'
+import { getTranslations } from '@/lib/translations'
 
 const SobreMi = () => {
+  const pathname = usePathname()
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
   return (
     <motion.div
       initial={{ opacity: 0, x: 100 }}
@@ -21,17 +25,12 @@ const SobreMi = () => {
         id='sobre-mi'
       >
         <section className='w-full md:w-1/2  flex flex-col space-y-3'>
-          <h4 className='text-primary-hover text-lg font-heading'>Sobre Mi</h4>
-          <h1 className='text-primary-foreground font-bold text-4xl text-nowrap'>Un poco sobre mí</h1>
-          <p className='text-muted'>
-            Ingeniero electrónico y desarrollador Full Stack con experiencia en aplicaciones web modernas, especializado
-            en FrontEnd usando lenguajes como typescript y javascript. Desarrollando bajo el stack MERN, y Next JS y con
-            experiencia trabajando con el framework Angular JS. Enfocado en interfaces responsivas y centradas en la
-            experiencia de usuario.
-          </p>
+          <h4 className='text-primary-hover text-lg font-heading'>{t('sobreMi.sobreMi')}</h4>
+          <h1 className='text-primary-foreground font-bold text-4xl text-nowrap'>{t('sobreMi.unPocoSobreMi')}</h1>
+          <p className='text-muted'>{t('sobreMi.bio')}</p>
           <p className='text-muted flex gap-2'>
             <span className='text-primary-foreground flex items-center gap-2'>
-              <SiGooglemaps size={24} /> Ubicación:
+              <SiGooglemaps size={24} /> {t('sobreMi.ubicacion')}:
             </span>
             Valledupar, Colombia
           </p>
@@ -43,9 +42,9 @@ const SobreMi = () => {
           </p>
           <p className='text-muted flex gap-2'>
             <span className='text-primary-foreground flex items-center gap-2'>
-              <FaGraduationCap size={24} /> Edución:
+              <FaGraduationCap size={24} /> {t('sobreMi.educacion')}:
             </span>
-            Ingeniería Electrónica
+            {t('sobreMi.ingenieria')}
           </p>
           <div className='w-fit text-primary-foreground'>
             <Link
@@ -53,7 +52,7 @@ const SobreMi = () => {
               download={true}
               className='border border-primary px-4 lg:px-8 py-4 rounded-xl gap-2 flex justify-between items-center cursor-pointer text-primary-hover'
             >
-              Descargar CV <FiDownload />
+              {t('navbar.descargarCv')} CV <FiDownload />
             </Link>
           </div>
         </section>

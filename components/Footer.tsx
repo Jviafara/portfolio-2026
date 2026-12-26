@@ -5,10 +5,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { FaGithub, FaLinkedin, FaRegCopyright } from 'react-icons/fa6'
+import { getTranslations } from '@/lib/translations'
 
 const Footer = () => {
   const pathname = usePathname()
   const router = useRouter()
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
 
   const handleClick = (link: string) => {
     if (pathname === '/proyectos') router.push(`/#${link}`)
@@ -35,12 +37,10 @@ const Footer = () => {
             />
             <h1>Jesús Viafara</h1>
           </div>
-          <p className='text-muted'>
-            Codigo que genera <span>Impacto</span> 🚀.
-          </p>
+          <p className='text-muted'>{t('footer.codigoQueGeneraImpacto')}</p>
         </section>
         <section className='flex flex-col grow items-center md:items-start space-y-4'>
-          <h1 className='font-bold'>NAVEGACION</h1>
+          <h1 className='font-bold'>{t('footer.navegacion')}</h1>
           <ul className='flex flex-col justify-center items-center md:items-baseline space-y-2'>
             {NAVBARMENU.map(item => (
               <li key={item.href}>
@@ -48,14 +48,14 @@ const Footer = () => {
                   onClick={() => handleClick(item.href)}
                   className='text-muted hover:text-primary hover:cursor-pointer text-nowrap '
                 >
-                  {item.label}
+                  {t(`navbar.${item.label.toLowerCase()}`)}
                 </button>
               </li>
             ))}
           </ul>
         </section>
         <section className='flex flex-col grow items-center justify-center md:items-baseline space-y-4'>
-          <h1 className='font-bold uppercase'>Socials</h1>
+          <h1 className='font-bold uppercase'>{t('footer.socials')}</h1>
           <ul className='flex flex-col space-y-2'>
             <li>
               <Link
@@ -67,7 +67,7 @@ const Footer = () => {
                   size={28}
                   className='text-muted'
                 />
-                <p>GitHub</p>
+                <p>{t('github')}</p>
               </Link>
             </li>
             <li>
@@ -80,7 +80,7 @@ const Footer = () => {
                   size={28}
                   className='text-muted'
                 />
-                <p>LinkedIn</p>
+                <p>{t('linkedin')}</p>
               </Link>
             </li>
           </ul>
@@ -88,7 +88,7 @@ const Footer = () => {
       </div>
       <div className='flex text-muted items-center space-x-1 text-sm'>
         <FaRegCopyright />
-        <p>2026 Jesús Viafara. Todos los derechos reservados.</p>
+        <p>{t('footer.copyright')}</p>
       </div>
     </footer>
   )

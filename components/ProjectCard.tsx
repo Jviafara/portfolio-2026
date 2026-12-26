@@ -4,6 +4,8 @@ import { FaGithub } from 'react-icons/fa6'
 import Link from 'next/link'
 import * as motion from 'motion/react-client'
 import { FaExternalLinkAlt } from 'react-icons/fa'
+import { usePathname } from 'next/navigation'
+import { getTranslations } from '@/lib/translations'
 
 interface ProyectCardProps {
   name: string
@@ -15,6 +17,8 @@ interface ProyectCardProps {
 }
 
 const ProjectCard = ({ project }: { project: ProyectCardProps }) => {
+  const pathname = usePathname()
+  const t = getTranslations(!pathname.startsWith('/en') ? 'es' : 'en')
   return (
     <div className='flex h-full w-full flex-col'>
       <div className='border border-border bg-card px-3 py-2 w-full h-full rounded-t-xl flex flex-1 flex-col space-y-2'>
@@ -55,7 +59,7 @@ const ProjectCard = ({ project }: { project: ProyectCardProps }) => {
           target='_blank'
           className='w-fit flex items-center gap-2 border border-primary px-2 py-1 rounded-xl hover:bg-primary-hover hover:text-primary-foreground'
         >
-          Visitar sitio <FaExternalLinkAlt />
+          {t('proyectos.visitarSitio')} <FaExternalLinkAlt />
         </Link>
         <Link
           href={project.gitLink}
